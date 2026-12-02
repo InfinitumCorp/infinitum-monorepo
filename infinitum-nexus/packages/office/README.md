@@ -50,6 +50,30 @@ g.insertRow(1);            // A3 formula follows its cells; refs shift automatic
 g.display("A4");           // "3"
 ```
 
+## Multi-sheet workbook (Cumulus://Spreads)
+
+`Workbook` wraps several `Grid` sheets: `add`/`remove`/`move`/`rename` (rename rewrites every
+`SheetName!` reference across all formulas, quoting names that need it), cross-sheet
+evaluation (`Sheet2!A1`), `value`/`display`, and `toJSON`/`fromJSON`.
+
+## Presentations (Cumulus://Podium)
+
+`Deck` is an ordered list of `Slide`s (layout, title, bullets, notes) with
+`addSlide`/`insertSlide`/`updateSlide`/`moveSlide`/`removeSlide` and export to Markdown, a
+plain-text outline, and standalone HTML (one `<section>` per slide), plus JSON round-trip.
+
+## Unified document model (Cumulus://Headquarters)
+
+One surface over all three apps, matching how the suite stores docs (`<name>.<kind>.json`):
+
+```ts
+import { createDocument, documentToJSON, documentFromJSON, documentToMarkdown, fileName } from "@infinitum/office";
+const doc = createDocument("spreads", "Budget");  // dox | spreads | podium
+fileName(doc);                                     // "Budget.spreads.json"
+const stored = documentToJSON(doc);                // { kind, name, data }
+documentToMarkdown(documentFromJSON(stored));      // Markdown (table for sheets, slides for decks)
+```
+
 ## Document export (Cumulus://Dox)
 
 `htmlToText(html)` and `htmlToMarkdown(html)` turn Dox's sanitized rich-text HTML into plain
@@ -59,7 +83,7 @@ run anywhere.
 ## Tests
 
 ```
-node --test --experimental-strip-types src/formula.test.ts src/doc.test.ts   # 23 tests
+node --test --experimental-strip-types $(find src -name "*.test.ts")   # 48 tests
 ```
 
 ## Adoption
