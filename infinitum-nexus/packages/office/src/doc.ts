@@ -1,0 +1,50 @@
+/**
+ * Cumulus://Dox document export helpers. Pure, DOM-free string transforms so they run
+ * on the server and in tests. Input is the sanitized rich-text HTML Dox stores.
+ */
+
+const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&nbsp;": " " };
+const decode = (s: string): string =>
+  s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (m) => ENTITIES[m] ?? m).replace(/&#(\d+);/g, (_m, d) => String.fromCodePoint(Number(d)));
+
+/** Collapses runs of blank lines to at most one, trims trailing spaces. */
+const tidy = (s: string): string => s.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
+
+/** Plain text from rich-text HTML: block tags become line breaks, list items get bullets. */
+export function htmlToText(html: string): string {
+  let s = html;
+  s = s.replace(/<\s*(script|style)[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "");
+  s = s.replace(/<\s*br\s*\/?>/gi, "\n");
+  s = s.replace(/<\s*li[^>]*>/gi, "\n• ");
+  s = s.replace(/<\s*\/\s*(p|div|h[1-6]|li|tr|blockquote|pre|ul|ol|table)\s*>/gi, "\n");
+  s = s.replace(/<\s*(td|th)[^>]*>/gi, "\t");
+  s = s.replace(/<[^>]+>/g, "");
+  return tidy(decode(s).replace(/\t\n/g, "\n"));
+}
+
+/** Markdown from rich-text HTML. Handles headings, emphasis, links, lists, quotes, code, rules. */
+export function htmlToMarkdown(html: string): string {
+  let s = html;
+  s = s.replace(/<\s*(script|style)[^>]*>[\s\S]*?<\/\s*\1\s*>/gi, "");
+  s = s.replace(/<\s*br\s*\/?>/gi, "\n");
+  s = s.replace(/<\s*hr\s*\/?>/gi, "\n---\n");
+  for (let h = 1; h <= 6; h++) {
+    const hashes = "#".repeat(h);
+    s = s.replace(new RegExp(`<\\s*h${h}[^>]*>([\\s\\S]*?)<\\/\\s*h${h}\\s*>`, "gi"), (_m, inner: string) => `\n\n${hashes} ${inner.trim()}\n\n`);
+  }
+  s = s.replace(/<\s*(b|strong)\s*[^>]*>([\s\S]*?)<\/\s*\1\s*>/gi, (_m, _t, inner: string) => `**${inner}**`);
+  s = s.replace(/<\s*(i|em)\s*[^>]*>([\s\S]*?)<\/\s*\1\s*>/gi, (_m, _t, inner: string) => `*${inner}*`);
+  s = s.replace(/<\s*code\s*[^>]*>([\s\S]*?)<\/\s*code\s*>/gi, (_m, inner: string) => `\`${inner}\``);
+  s = s.replace(/<\s*pre\s*[^>]*>([\s\S]*?)<\/\s*pre\s*>/gi, (_m, inner: string) => `\n\n\`\`\`\n${decode(inner.replace(/<[^>]+>/g, ""))}\n\`\`\`\n\n`);
+  s = s.replace(/<\s*a[^>]*href\s*=\s*"([^"]*)"[^>]*>([\s\S]*?)<\/\s*a\s*>/gi, (_m, href: string, inner: string) => `[${inner.replace(/<[^>]+>/g, "")}](${href})`);
+  s = s.replace(/<\s*blockquote[^>]*>([\s\S]*?)<\/\s*blockquote\s*>/gi, (_m, inner: string) => `\n\n> ${inner.replace(/<[^>]+>/g, "").trim().replace(/\n/g, "\n> ")}\n\n`);
+  // Ordered vs unordered list items.
+  s = s.replace(/<\s*ol[^>]*>([\s\S]*?)<\/\s*ol\s*>/gi, (_m, inner: string) => {
+    let n = 0;
+    return "\n" + inner.replace(/<\s*li[^>]*>([\s\S]*?)<\/\s*li\s*>/gi, (_x, li: string) => `${++n}. ${li.replace(/<[^>]+>/g, "").trim()}\n`) + "\n";
+  });
+  s = s.replace(/<\s*li[^>]*>([\s\S]*?)<\/\s*li\s*>/gi, (_m, li: string) => `- ${li.replace(/<[^>]+>/g, "").trim()}\n`);
+  s = s.replace(/<\s*\/\s*(p|div)\s*>/gi, "\n\n");
+  s = s.replace(/<[^>]+>/g, "");
+  return tidy(decode(s));
+}

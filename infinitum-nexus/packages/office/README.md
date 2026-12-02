@@ -1,0 +1,54 @@
+# @infinitum/office
+
+The **Cumulus://Headquarters** office engine: a typed, dependency-free library shared by
+**Cumulus://Dox**, **Cumulus://Spreads** and **Cumulus://Podium**. Pure logic, fully
+unit-tested, runnable on the server and in the browser.
+
+## Spreadsheet formula engine
+
+A faithful typed port of the Cumulus://Spreads runtime, expanded toward Excel / Google
+Sheets function parity.
+
+- Operators `+ - * / ^ &`, comparisons `= <> < > <= >=`, parentheses, `%`, string literals.
+- `A1` references, `A1:B9` ranges, cross-sheet `Sheet2!A1`, `$`-anchored refs for fill/copy.
+- On-demand evaluation with caching and circular-reference detection (`#CIRC!`).
+- Errors: `#DIV/0! #REF! #NAME? #VALUE! #NUM! #N/A #CIRC!`.
+
+**Functions** (lazy ones — `IF IFS SWITCH CHOOSE IFERROR IFNA` — only evaluate the branch taken):
+
+- Aggregates: `SUM PRODUCT AVERAGE AVERAGEA MIN MAX MEDIAN MODE COUNT COUNTA COUNTBLANK`
+- Stats: `STDEV STDEVP VAR VARP LARGE SMALL RANK SUMSQ SUMPRODUCT`
+- Conditional: `COUNTIF SUMIF AVERAGEIF COUNTIFS SUMIFS AVERAGEIFS`
+- Math/trig: `ABS SIGN ROUND ROUNDUP ROUNDDOWN CEILING FLOOR TRUNC INT MOD QUOTIENT POWER SQRT EXP LN LOG LOG10 GCD LCM PI RAND RANDBETWEEN SIN COS TAN ASIN ACOS ATAN ATAN2 DEGREES RADIANS`
+- Logical: `AND OR XOR NOT TRUE FALSE`
+- Text: `CONCAT CONCATENATE TEXTJOIN LEN UPPER LOWER PROPER TRIM CLEAN LEFT RIGHT MID REPT REPLACE SUBSTITUTE FIND SEARCH EXACT CHAR CODE VALUE T TEXT`
+- Info: `ISBLANK ISNUMBER ISTEXT ISNONTEXT ISLOGICAL ISERROR ISERR ISNA ISEVEN ISODD N NA`
+- Date: `TODAY NOW DATE YEAR MONTH DAY WEEKDAY DAYS EDATE EOMONTH DATEDIF`
+- Lookup: `VLOOKUP HLOOKUP INDEX MATCH XLOOKUP`
+
+```ts
+import { workbook, display } from "@infinitum/office";
+const wb = workbook([{ name: "Sheet1", cells: { A1: "2", A2: "3", B1: "=SUM(A1:A2)" } }]);
+display(wb.value(0, "B1")); // "5"
+```
+
+Also exported: `colName/colIndex/parseRef/refName`, `literal`, `display`, `shiftFormula`
+(fill/copy), and RFC-4180 `toCSV`/`fromCSV`.
+
+## Document export (Cumulus://Dox)
+
+`htmlToText(html)` and `htmlToMarkdown(html)` turn Dox's sanitized rich-text HTML into plain
+text or Markdown (headings, emphasis, links, lists, quotes, code, rules) — DOM-free so they
+run anywhere.
+
+## Tests
+
+```
+node --test --experimental-strip-types src/formula.test.ts src/doc.test.ts   # 23 tests
+```
+
+## Adoption
+
+This is the canonical engine. The browser editors (`apps/cumulus-mail/public/drive/formula.js`)
+can be migrated to import a bundled build of this package so there is a single source of truth
+for spreadsheet logic.

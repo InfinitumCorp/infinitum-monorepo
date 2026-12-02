@@ -1,0 +1,14 @@
+{
+  "name": "@infinitum/office",
+  "version": "0.1.0",
+  "description": "Cumulus://Headquarters office engine: a typed spreadsheet formula engine (Excel/Sheets function parity), CSV, and document export utilities shared by Cumulus://Dox, Spreads and Podium.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.18" },
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc -p . --noEmit",
+    "test": "node --test --experimental-strip-types $(find src -name \"*.test.ts\" 2>/dev/null || true)"
+  },
+  "devDependencies": { "typescript": "^7.0.2", "@types/node": "^26.6.6" }
+}
