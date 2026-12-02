@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No ™ in <title>. -->
+  <title>Cumulus://Cloud Drive</title>
+  <meta name="description" content="Private file storage for every Cumulus://ID.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/app-shell.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/app.css">
+  <!-- Analytics: Amplitude, page views and sessions only, US region. No-op until a key is set. -->
+  <script src="/analytics.js" defer></script>
+  <!-- Sign in with Cumulus://ID. The client id is the Drive audience (cumulus-cloud). -->
+  <script src="/id/button.js" data-client="cumulus-cloud" data-issuer="https://id.cumuluscloud.app" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-bar">
+    <a class="app-wordmark" href="#/" aria-label="Cumulus Cloud Drive home">Cumulus://Cloud<sup class="tm">™</sup></a>
+    <nav class="app-nav" aria-label="Main">
+      <a href="#/" data-route="folder" aria-current="page">My Drive</a>
+      <a href="#/trash" data-route="trash">Trash</a>
+    </nav>
+    <div class="app-actions">
+      <span data-cumulus-id data-label="Sign in with Cumulus://ID"></span>
+    </div>
+  </header>
+  <main id="main" class="app-main wide">
+    <div id="app" aria-live="polite">
+      <div class="empty" id="boot">
+        <h3>Loading your Drive…</h3>
+        <p class="muted">One moment.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="app-footer">© The Infinitum Corporation · Cumulus://Cloud<sup class="tm">™</sup> Drive</footer>
+</body>
+</html>

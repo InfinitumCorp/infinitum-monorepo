@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@infinitum/cid": ["../../packages/cid/src/index.ts"],
+      "@infinitum/cloud": ["../../packages/cloud/src/index.ts"],
+      "@infinitum/cloud/drive": ["../../packages/cloud/src/drive/index.ts"],
+      "@infinitum/firmament": ["../../packages/firmament/src/index.ts"]
+    }
+  },
+  "include": ["src"]
+}
