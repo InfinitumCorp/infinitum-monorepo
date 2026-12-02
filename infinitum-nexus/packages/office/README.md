@@ -86,8 +86,10 @@ run anywhere.
 node --test --experimental-strip-types $(find src -name "*.test.ts")   # 48 tests
 ```
 
-## Adoption
+## Adoption (single source of truth)
 
-This is the canonical engine. The browser editors (`apps/cumulus-mail/public/drive/formula.js`)
-can be migrated to import a bundled build of this package so there is a single source of truth
-for spreadsheet logic.
+This is the canonical engine, and the browser Spreads editor now uses it. `pnpm build:browser`
+(→ `scripts/build-browser.mjs`) type-strips these modules to plain browser ES modules under
+`apps/cumulus-mail/public/drive/office/`, and that app's `drive/formula.js` re-exports the
+built engine (the previous standalone implementation is kept as `drive/formula.legacy.js`).
+Re-run `build:browser` after changing the engine so the browser copy stays in sync.

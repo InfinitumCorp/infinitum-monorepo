@@ -7,6 +7,7 @@
   "engines": { "node": ">=22.18" },
   "exports": { ".": "./src/index.ts" },
   "scripts": {
+    "build:browser": "node scripts/build-browser.mjs ../../apps/cumulus-mail/public/drive/office",
     "typecheck": "tsc -p . --noEmit",
     "test": "node --test --experimental-strip-types $(find src -name \"*.test.ts\" 2>/dev/null || true)"
   },
