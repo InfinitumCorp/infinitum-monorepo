@@ -48,3 +48,50 @@ export function htmlToMarkdown(html: string): string {
   s = s.replace(/<[^>]+>/g, "");
   return tidy(decode(s));
 }
+
+/* ---------------- document stats + outline (Cumulus://Dox) ---------------- */
+
+/** Number of words in a rich-text document. */
+export function wordCount(html: string): number {
+  const text = htmlToText(html);
+  const m = text.match(/\S+/g);
+  return m ? m.length : 0;
+}
+
+/** Characters (no HTML), optionally excluding whitespace. */
+export function charCount(html: string, includeSpaces = true): number {
+  const t = htmlToText(html);
+  return includeSpaces ? t.length : t.replace(/\s/g, "").length;
+}
+
+/** Estimated reading time in minutes (default 200 wpm, always at least 1 for non-empty). */
+export function readingTimeMinutes(html: string, wpm = 200): number {
+  const words = wordCount(html);
+  if (!words) return 0;
+  return Math.max(1, Math.round(words / wpm));
+}
+
+export interface Heading {
+  level: number;
+  text: string;
+  /** URL-safe slug for anchors/TOC links. */
+  id: string;
+}
+
+/** Extracts the heading outline (H1–H6) for a table of contents. */
+export function outline(html: string): Heading[] {
+  const out: Heading[] = [];
+  const re = /<\s*h([1-6])[^>]*>([\s\S]*?)<\/\s*h\1\s*>/gi;
+  const seen = new Map<string, number>();
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html))) {
+    const text = decode(m[2]!.replace(/<[^>]+>/g, "")).trim();
+    if (!text) continue;
+    let id = text.toLowerCase().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "") || "section";
+    const n = seen.get(id) ?? 0;
+    seen.set(id, n + 1);
+    if (n) id = `${id}-${n}`;
+    out.push({ level: Number(m[1]), text, id });
+  }
+  return out;
+}

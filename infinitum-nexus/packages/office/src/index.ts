@@ -6,4 +6,4 @@ export {
   rawOf, literal, workbook, display, shiftFormula, toCSV, fromCSV,
   type Sheet,
 } from "./formula.ts";
-export { htmlToText, htmlToMarkdown } from "./doc.ts";
+export { htmlToText, htmlToMarkdown, wordCount, charCount, readingTimeMinutes, outline, type Heading } from "./doc.ts";

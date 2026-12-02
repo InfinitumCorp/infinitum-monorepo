@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { htmlToMarkdown, htmlToText } from "./doc.ts";
+import { charCount, htmlToMarkdown, htmlToText, outline, readingTimeMinutes, wordCount } from "./doc.ts";
 
 test("htmlToText strips tags and keeps structure", () => {
   const t = htmlToText("<h1>Title</h1><p>Hello <b>world</b></p><ul><li>one</li><li>two</li></ul>");
@@ -36,4 +36,22 @@ test("htmlToMarkdown handles code and blockquote", () => {
   assert.match(htmlToMarkdown("<p>use <code>x=1</code></p>"), /`x=1`/);
   assert.match(htmlToMarkdown("<blockquote>quoted</blockquote>"), /^> quoted/m);
   assert.match(htmlToMarkdown("<hr>"), /---/);
+});
+
+test("wordCount / charCount / readingTime", () => {
+  const html = "<h1>Title</h1><p>one two three four five</p>";
+  assert.equal(wordCount(html), 6); // "Title" + 5 words
+  assert.ok(charCount(html) > charCount(html, false));
+  assert.equal(readingTimeMinutes("<p></p>"), 0);
+  assert.equal(readingTimeMinutes("<p>" + "word ".repeat(400) + "</p>"), 2);
+});
+
+test("outline builds a TOC with unique slugs", () => {
+  const o = outline("<h1>Intro</h1><h2>Part One</h2><h2>Part One</h2><h3>Sub</h3>");
+  assert.deepEqual(o.map((h) => [h.level, h.text, h.id]), [
+    [1, "Intro", "intro"],
+    [2, "Part One", "part-one"],
+    [2, "Part One", "part-one-1"],
+    [3, "Sub", "sub"],
+  ]);
 });
