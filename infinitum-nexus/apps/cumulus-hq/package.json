@@ -1,0 +1,19 @@
+{
+  "name": "@infinitum/cumulus-hq",
+  "version": "0.1.0",
+  "description": "Cumulus://Headquarters: the Cumulus office suite — Dox, Spreads and Podium — with Drive, on one Cumulus://ID.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "node --test --experimental-strip-types $(find src -name \"*.test.ts\" 2>/dev/null || true)"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

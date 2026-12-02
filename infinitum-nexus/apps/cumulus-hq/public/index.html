@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No ™ in <title>. -->
+  <title>Cumulus://Headquarters</title>
+  <meta name="description" content="The Cumulus office suite — documents, spreadsheets and presentations — with Drive, on one Cumulus://ID.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/app-shell.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/hq.css">
+  <script src="/analytics.js" defer></script>
+  <script src="/id/button.js" data-client="cumulus-hq" data-issuer="https://id.cumuluscloud.app" defer></script>
+  <script type="module" src="/hq.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-bar">
+    <a class="app-wordmark" href="/">Cumulus://Headquarters<sup class="tm">™</sup></a>
+    <nav class="app-nav" aria-label="Main">
+      <a href="#apps" aria-current="page">Apps</a>
+      <a href="https://cloud.cumuluscloud.app">Drive</a>
+      <a href="https://mail.cumuluscloud.app">Mail</a>
+    </nav>
+    <div class="app-actions">
+      <span data-cumulus-id data-label="Sign in with Cumulus://ID"></span>
+    </div>
+  </header>
+
+  <main id="main" class="app-main">
+    <div class="app-head">
+      <div>
+        <h1>Cumulus://Headquarters<sup class="tm">™</sup></h1>
+        <p id="greeting">Your documents, spreadsheets and presentations — with Drive, on one Cumulus://ID.</p>
+      </div>
+      <a class="btn primary" href="https://mail.cumuluscloud.app/drive/#/new/dox">New document</a>
+    </div>
+
+    <section id="apps" class="hq-grid" aria-label="Cumulus Headquarters apps">
+      <a class="hq-card" href="https://mail.cumuluscloud.app/drive/#/new/dox">
+        <span class="hq-icon" aria-hidden="true">▤</span>
+        <h2 class="wordmark h3">Cumulus://Dox<sup class="tm">™</sup></h2>
+        <p>Write documents — headings, lists, tables, images, links, comments-ready rich text. Export to HTML, text or PDF.</p>
+        <span class="hq-go">New document →</span>
+      </a>
+      <a class="hq-card" href="https://mail.cumuluscloud.app/drive/#/new/spreads">
+        <span class="hq-icon" aria-hidden="true">▦</span>
+        <h2 class="wordmark h3">Cumulus://Spreads<sup class="tm">™</sup></h2>
+        <p>Build spreadsheets with formulas, functions and cell formatting. Your numbers, computed in the browser.</p>
+        <span class="hq-go">New spreadsheet →</span>
+      </a>
+      <a class="hq-card" href="https://mail.cumuluscloud.app/drive/#/new/podium">
+        <span class="hq-icon" aria-hidden="true">▭</span>
+        <h2 class="wordmark h3">Cumulus://Podium<sup class="tm">™</sup></h2>
+        <p>Make presentations — slides, layouts and speaker view. Present straight from the browser.</p>
+        <span class="hq-go">New presentation →</span>
+      </a>
+      <a class="hq-card" href="https://cloud.cumuluscloud.app">
+        <span class="hq-icon" aria-hidden="true">☁</span>
+        <h2 class="wordmark h3">Cumulus://Cloud<sup class="tm">™</sup> Drive</h2>
+        <p>Store, organize and share every file. Folders, versions, share links and the shared Cumulus free tier.</p>
+        <span class="hq-go">Open Drive →</span>
+      </a>
+    </section>
+
+    <section class="app-section">
+      <h2>One account, every app</h2>
+      <p class="muted">Everything in Cumulus://Headquarters signs in with your Cumulus://ID<sup class="tm">™</sup>. No separate password, and your files live in your own Cumulus://Cloud.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">© The Infinitum Corporation · Cumulus://Headquarters<sup class="tm">™</sup></footer>
+</body>
+</html>

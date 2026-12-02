@@ -8,7 +8,7 @@ export type ProductId =
   | "argus" | "architect" | "cndctr" | "scalvs" | "flower" | "nemesis" | "orbis" | "pollen"
   | "eidetic" | "hrvst" | "metatron" | "spectre" | "odin" | "aether" | "aether-mil"
   | "eon" | "fabric" | "veil" | "firm" | "firm-wallet" | "firmament" | "cumulus-cloud"
-  | "cumulus-id" | "throne" | "throne-mil";
+  | "cumulus-id" | "cumulus-hq" | "throne" | "throne-mil";
 
 export interface Wordmark {
   id: ProductId;
@@ -44,6 +44,7 @@ export const WORDMARKS: readonly Wordmark[] = [
   { id: "firmament", name: "Firmament Network", mark: "Firmament Network" },
   { id: "cumulus-cloud", name: "Cumulus Cloud", mark: "Cumulus://Cloud" },
   { id: "cumulus-id", name: "Cumulus ID", mark: "Cumulus://ID" },
+  { id: "cumulus-hq", name: "Cumulus Headquarters", mark: "Cumulus://Headquarters" },
   { id: "throne", name: "Throne", mark: "#THRONE" },
   { id: "throne-mil", name: "Throne MIL", mark: "#THRONE", edition: "MIL" },
 ];

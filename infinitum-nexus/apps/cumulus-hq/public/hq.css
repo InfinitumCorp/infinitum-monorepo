@@ -1,0 +1,36 @@
+/* Cumulus://Headquarters launcher — app-specific layout over the shared shell.
+   Only the shell tokens (paper/ink/muted/line/accent). No new colors. */
+
+.hq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin: 8px 0 48px;
+}
+
+.hq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 24px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 200px;
+  transition: background .2s var(--ease);
+}
+.hq-card:hover { background: #fafbfc; color: var(--ink); }
+.hq-card:hover .hq-go { color: var(--accent); }
+
+.hq-icon { font-size: 28px; line-height: 1; color: var(--muted); }
+.hq-card h2 { margin: 0; }
+.hq-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; flex: 1; }
+.hq-go { font-size: var(--text-sm); color: var(--ink); }
+
+#greeting { max-width: 56ch; }
+
+@media (max-width: 720px) {
+  .hq-grid { grid-template-columns: 1fr; }
+}
