@@ -7,3 +7,4 @@ export {
   type Sheet,
 } from "./formula.ts";
 export { htmlToText, htmlToMarkdown, wordCount, charCount, readingTimeMinutes, outline, type Heading } from "./doc.ts";
+export { Grid, mapRefs } from "./model.ts";

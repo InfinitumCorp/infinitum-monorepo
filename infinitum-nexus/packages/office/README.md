@@ -35,6 +35,21 @@ display(wb.value(0, "B1")); // "5"
 Also exported: `colName/colIndex/parseRef/refName`, `literal`, `display`, `shiftFormula`
 (fill/copy), and RFC-4180 `toCSV`/`fromCSV`.
 
+## Spreadsheet grid model (Cumulus://Spreads)
+
+`Grid` is a mutable single sheet with structural edits that keep formulas correct:
+`setCell`/`getRaw`/`value`/`display`, `insertRow`/`deleteRow`/`insertCol`/`deleteCol`
+(cell data moves and A1 references are rewritten; deleted targets become `#REF!`), and
+`fillDown`/`fillRight` ($-aware). Error literals (`#REF!`, `#DIV/0!`, …) now parse and
+evaluate, so a formula left pointing at a deleted cell behaves like Excel.
+
+```ts
+import { Grid } from "@infinitum/office";
+const g = new Grid("Sheet1", { A1: "1", A2: "2", A3: "=A1+A2" });
+g.insertRow(1);            // A3 formula follows its cells; refs shift automatically
+g.display("A4");           // "3"
+```
+
 ## Document export (Cumulus://Dox)
 
 `htmlToText(html)` and `htmlToMarkdown(html)` turn Dox's sanitized rich-text HTML into plain

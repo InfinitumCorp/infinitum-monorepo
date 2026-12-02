@@ -20,6 +20,7 @@ type Token =
   | { t: "bool"; v: boolean }
   | { t: "ref"; v: string; sheet?: string }
   | { t: "name"; v: string }
+  | { t: "err"; v: string }
   | { t: "op" | ","; v: string };
 
 type Node =
@@ -38,6 +39,12 @@ function tokenize(src: string): Token[] {
   while (i < src.length) {
     const c = src[i]!;
     if (/\s/.test(c)) { i++; continue; }
+    if (c === "#") {
+      const m = /^#(REF!|DIV\/0!|NAME\?|VALUE!|NUM!|N\/A|CIRC!|NULL!)/.exec(src.slice(i));
+      if (!m) throw err("#NAME?");
+      out.push({ t: "err", v: m[0] });
+      i += m[0].length; continue;
+    }
     if (/[0-9.]/.test(c)) {
       const m = /^[0-9]*\.?[0-9]+(?:[eE][+-]?[0-9]+)?%?/.exec(src.slice(i));
       if (!m) throw err("#VALUE!");
@@ -86,6 +93,7 @@ function parse(tokens: Token[]): Node {
     const t = take();
     if (!t) throw err("#VALUE!");
     if (t.t === "num" || t.t === "str" || t.t === "bool") return { k: "lit", v: t.v };
+    if (t.t === "err") return { k: "lit", v: err(t.v) };
     if (t.t === "op" && (t.v === "-" || t.v === "+")) return { k: "neg", sign: t.v, e: expr(5) };
     if (t.t === "op" && t.v === "(") { const e = expr(0); expect(")"); return e; }
     if (t.t === "ref") {
