@@ -191,13 +191,14 @@ class HomeRulesTest {
                 "app.infinitumfabric.client",
                 "com.infinitum.fabric",
                 "com.infinitum.aether",
+                "com.infinitum.conductor",
                 "com.infinitum.architect",
                 "com.conjure.app",
                 "app.infinitum.veil.browser",
                 "com.infinitum.eidetic.cam",
                 "com.infinitum.hrvst.cam",
             ),
-            EditionPolicy.infinitumOrder.take(11),
+            EditionPolicy.infinitumOrder.take(12),
         )
         assertEquals(setOf("com.infinitum.aether"), EditionPolicy.milPackages)
         assertEquals(HomePage.INFINITUM.name, "INFINITUM")
@@ -375,12 +376,12 @@ class ProductCatalogTest {
         assertEquals(25, products.size)
         assertEquals("https://infinitumfabric.app", byId.getValue("fabric").url)
         assertEquals(listOf("app.infinitumfabric.client", "com.infinitum.fabric"), byId.getValue("fabric").packages)
-        assertEquals("https://rchtch.app", byId.getValue("architect").url)
-        assertEquals(listOf("com.infinitum.architect"), byId.getValue("architect").packages)
-        assertEquals(":\\ARCHITECT\\™", byId.getValue("architect").name)
-        assertTrue(byId.getValue("architect").hosts.contains("cndctr.app"))
-        assertTrue(byId.getValue("architect").hosts.contains("rchtch.app"))
-        assertFalse(byId.containsKey("conductor"))
+        assertEquals("https://rchtch.app", byId.getValue("conductor").url)
+        assertEquals(listOf("com.infinitum.conductor", "com.infinitum.architect"), byId.getValue("conductor").packages)
+        assertEquals("/CNDCTR/™", byId.getValue("conductor").name)
+        assertTrue(byId.getValue("conductor").hosts.contains("cndctr.app"))
+        assertTrue(byId.getValue("conductor").hosts.contains("rchtch.app"))
+        assertFalse(byId.containsKey("architect")) // legacy id is not a separate entry
         assertEquals(null, byId.getValue("zerkalo").url)
         assertEquals(null, byId.getValue("onemind").url)
         assertEquals(null, byId.getValue("conjure").url)
@@ -425,7 +426,7 @@ class ProductCatalogTest {
         )
         assertEquals(ShelfKind.NATIVE, keter.infinitum.first { it.productId == "fabric" }.kind)
         assertEquals("app.infinitumfabric.client", keter.infinitum.first { it.productId == "fabric" }.packageName)
-        assertEquals(ShelfKind.WEB, keter.infinitum.first { it.productId == "architect" }.kind)
+        assertEquals(ShelfKind.WEB, keter.infinitum.first { it.productId == "conductor" }.kind)
         assertEquals(ShelfKind.PLACEHOLDER, keter.infinitum.first { it.productId == "onemind" }.kind)
         assertTrue(keter.infinitum.any { it.productId == "aether" && it.kind == ShelfKind.WEB })
         assertEquals(25, keter.infinitum.size)

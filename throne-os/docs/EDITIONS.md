@@ -30,7 +30,7 @@ Two editions are specified. ^KETER is confidential and is the edition for Willia
 | VEIL VPN always-on and kill switch | Yes, locked if device owner is set | Yes, user-controlled |
 | VEIL Browser default | Yes | Yes |
 | Cumulus Mail and Cumulus://ID | Yes | Yes |
-| FabriC++, Architect, SCALVS, Conjure | Yes | Yes |
+| FabriC++, Conductor, SCALVS, Conjure | Yes | Yes |
 | ÆTHER MIL™ (`com.infinitum.aether`) | Preinstalled | Not included |
 | Transsion analytics disabled | Yes | Yes |
 | Tracker-blocking DNS | Yes, through VEIL or Private DNS | Yes |

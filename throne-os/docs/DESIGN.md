@@ -191,12 +191,12 @@ Military editions on the public site are reserved for authorized defense users, 
 | Cumulus Mail | `app.cumuluscloud.mail` | Private mail on both editions |
 | Sign in with Cumulus://ID | `id.cumuluscloud.app` | Identity on both editions; MIL credential branding stays off ARCH//ANGEL |
 | FabriC++ | `com.infinitum.fabric` | Civilian E2E messaging, voice and video; the non-military counterpart to ÆTHER MIL |
-| Architect | `com.infinitum.architect` | AI execution workspace on both editions |
+| Conductor | `com.infinitum.conductor` | AI execution workspace on both editions |
 | SCALVS | `app.scalvs` | AI workforce client on both editions |
 | Conjure | `com.conjure.app` | Live prediction client on both editions |
 | ÆTHER MIL | `com.infinitum.aether` | ^KETER only |
 
-GitHub counterparts used for descriptions: InfinitumCorp/veil-vpn, InfinitumCorp/veil-phase1 (VEIL Browser), InfinitumCorp/cumulus-mail, InfinitumCorp/fabric (Android and iPhone Matrix messaging), InfinitumCorp/architect, InfinitumCorp/scalvs-ai, InfinitumCorp/Conjure, InfinitumCorp/aether.
+GitHub counterparts used for descriptions: InfinitumCorp/veil-vpn, InfinitumCorp/veil-phase1 (VEIL Browser), InfinitumCorp/cumulus-mail, InfinitumCorp/fabric (Android and iPhone Matrix messaging), InfinitumCorp/conductor, InfinitumCorp/scalvs-ai, InfinitumCorp/Conjure, InfinitumCorp/aether.
 
 ## Architecture
 
@@ -215,7 +215,7 @@ THRONE][OS™ launcher          THRONE Agent
  Civilian suite     Base OS (locked HiOS 15, or GrapheneOS on Pixel)
  VEIL Browser,      always-on VEIL VPN + kill switch
  Cumulus, Fabric,
- Architect, SCALVS,
+ Conductor, SCALVS,
  Conjure
         |
         v
@@ -223,7 +223,7 @@ THRONE][OS™ launcher          THRONE Agent
  All app traffic through VEIL
 ```
 
-**Launcher.** Replaces only the home screen. Screen one, INFINITUM, holds VEIL VPN, VEIL Browser, Cumulus Mail, Cumulus://ID, Fabric, Architect, SCALVS, Conjure, and on ^KETER, ÆTHER MIL. Screen two, Others, holds Phone, Messages, Camera, Clock, Calculator, Settings, Google apps William is keeping, plus X, Telegram, MAX, Outlook, Happ, and Miracast. Quick tiles arm VEIL and open Cumulus.
+**Launcher.** Replaces only the home screen. Screen one, INFINITUM, holds VEIL VPN, VEIL Browser, Cumulus Mail, Cumulus://ID, Fabric, Conductor, SCALVS, Conjure, and on ^KETER, ÆTHER MIL. Screen two, Others, holds Phone, Messages, Camera, Clock, Calculator, Settings, Google apps William is keeping, plus X, Telegram, MAX, Outlook, Happ, and Miracast. Quick tiles arm VEIL and open Cumulus.
 
 **Agent.** A first-party device policy controller. Without device owner it still drives Private DNS, VPN checks, unused-app reboot prompts, and package disables. With device owner it can lock USB data, password quality, screen capture, camera policy, application hiding, always-on VPN, and wipe.
 
@@ -278,4 +278,4 @@ Product and package facts come from Infinitum’s own site source and from the I
 - KM4 unlock and super-partition brick report: https://xdaforums.com/t/closed-tecno-spark-go-2-km4-unbrick-flashing-failure-report.4783276/
 - Transsion / Unisoc bootloader notes: https://deepwiki.com/zenfyrdev/bootloader-unlock-wall-of-shame/2.20-tecno-infinix-and-itel
 
-Private GitHub, read only: InfinitumCorp/aether (README and `android/app/build.gradle.kts`), InfinitumCorp/argus-military-reference, InfinitumCorp/argus-odin-reference, InfinitumCorp/eon, InfinitumCorp/odin, InfinitumCorp/fabric, InfinitumCorp/veil-vpn, InfinitumCorp/veil-phase1, InfinitumCorp/cumulus-mail, InfinitumCorp/architect, InfinitumCorp/scalvs-ai, InfinitumCorp/Conjure.
+Private GitHub, read only: InfinitumCorp/aether (README and `android/app/build.gradle.kts`), InfinitumCorp/argus-military-reference, InfinitumCorp/argus-odin-reference, InfinitumCorp/eon, InfinitumCorp/odin, InfinitumCorp/fabric, InfinitumCorp/veil-vpn, InfinitumCorp/veil-phase1, InfinitumCorp/cumulus-mail, InfinitumCorp/conductor, InfinitumCorp/scalvs-ai, InfinitumCorp/Conjure.

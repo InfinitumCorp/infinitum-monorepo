@@ -34,6 +34,7 @@ object EditionPolicy {
         "app.infinitumfabric.client",
         "com.infinitum.fabric",
         "com.infinitum.aether",
+        "com.infinitum.conductor",
         "com.infinitum.architect",
         "com.conjure.app",
         "app.infinitum.veil.browser",
