@@ -99,14 +99,14 @@ export class SpectreCollector extends ProductCollector {
   }
 }
 
-/** :\ARCHITECT\ Architect: workflow execution patterns */
-export class ArchitectCollector extends ProductCollector {
-  product: ProductId = "architect";
+/** /CNDCTR/ Conductor: workflow execution patterns */
+export class ConductorCollector extends ProductCollector {
+  product: ProductId = "conductor";
   collect(cid: string) {
     return listDataset(this.dx, {
       cid,
       product: this.product,
-      title: "Architect workflow aggregates",
+      title: "Conductor workflow aggregates",
       description: "Anonymized intent-to-completion rates and tool usage",
       schema: "intentType,completionRate,avgSteps",
       sizeEstimate: 40_000,
@@ -315,7 +315,7 @@ export function createCollectors(dx: DataExchange): ProductCollector[] {
     new ScalusCollector(dx),
     new CumulusCollector(dx),
     new SpectreCollector(dx),
-    new ArchitectCollector(dx),
+    new ConductorCollector(dx),
     new MetatronCollector(dx),
     new VeilCollector(dx),
     new FabricCollector(dx),
