@@ -1,0 +1,11 @@
+{
+ "context": "/CNDCTR/: Infinitum's coding agent. Give it a task, follow the run, approve risky steps.",
+ "keep": [
+  "/CNDCTR/",
+  "CONDUCTOR",
+  "Conjure",
+  "FIRM",
+  "Firmament",
+  "rchtch.app"
+ ]
+}

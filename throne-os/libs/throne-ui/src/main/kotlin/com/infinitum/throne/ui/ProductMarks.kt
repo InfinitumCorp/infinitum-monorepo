@@ -13,7 +13,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 object ProductMarks {
     fun resId(productId: String): Int? = when (productId) {
         "fabric" -> R.drawable.ic_mark_fabric
-        "architect" -> R.drawable.ic_mark_architect
+        "conductor" -> R.drawable.ic_mark_conductor
+        "architect" -> R.drawable.ic_mark_conductor // legacy product id
         "scalvs" -> R.drawable.ic_mark_scalvs
         "cumulus-mail" -> R.drawable.ic_mark_mail
         "veil-vpn" -> R.drawable.ic_mark_veil_vpn

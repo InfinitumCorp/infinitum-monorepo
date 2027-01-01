@@ -35,11 +35,12 @@
       "edition": "all"
     },
     {
-      "id": "architect",
-      "name": ":\\ARCHITECT\\™",
+      "id": "conductor",
+      "name": "/CNDCTR/™",
       "summary": "AI execution workspace. cndctr.app is an alias of rchtch.app.",
       "url": "https://rchtch.app",
       "packages": [
+        "com.infinitum.conductor",
         "com.infinitum.architect"
       ],
       "cumulusId": true,

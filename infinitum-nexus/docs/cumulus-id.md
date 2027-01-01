@@ -147,7 +147,7 @@ returns to the page the person is on.
 | Cumulus://Cloud | `cumulus-cloud` | `https://drive.cumuluscloud.app` (also `cloud.cumuluscloud.app`, `cumuluscloud.app`, `www`) |
 | Cumulus://Mail | `cumulus-mail` | `https://mail.cumuluscloud.app` (also `ru.mail.cumuluscloud.app`) |
 | SCALVS | `scalvs` | `https://scalvs.app`, `https://www.scalvs.app`, `https://ru.scalvs.app` |
-| Architect | `architect` | `https://rchtch.app` (also `www`) |
+| Conductor | `conductor` | `https://rchtch.app` (also `www`) |
 | VEIL | `veil` | `https://infinitumveil.app` (also `www`) |
 | VEIL VPN | `veil-vpn` | `https://infinitumveilvpn.app` (also `www`) |
 | Fabric | `fabric` | `https://infinitumfabric.app` (callback `/api/auth/callback`) |

@@ -6,7 +6,7 @@ Five InfinitumCorp projects in one repository, each in its own folder with its f
 |---|---|---|
 | `Conjure/` | InfinitumCorp/Conjure | `main` |
 | `infinitum-nexus/` | InfinitumCorp/infinitum-nexus | `main` |
-| `architect/` | InfinitumCorp/architect | `main` |
+| `conductor/` | InfinitumCorp/conductor | `main` |
 | `infinitum-revenue/` | InfinitumCorp/infinitum-revenue | `main` |
 | `throne-os/` | InfinitumCorp/throne-os | `main` |
 

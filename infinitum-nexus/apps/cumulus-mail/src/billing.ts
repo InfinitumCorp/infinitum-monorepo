@@ -22,7 +22,7 @@ import { BillingLinkStore, RevenueClient, RevenueError, billingFor, effectiveEnt
 /** Plan id -> product name shown on the sign-in page. Individual, self-serve, paid plans only. */
 export const SELLABLE: Record<string, string> = {
   scalvs_pro: "SCALVS.ai",
-  cndctr_pro: ":\\ARCHITECT\\",
+  cndctr_pro: "/CNDCTR/",
   metatron_personal: "METATRON¹⁰⁰",
   metatron_family: "METATRON¹⁰⁰",
   metatron_annual: "METATRON¹⁰⁰",
